@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Howard's Apps</title>
+  <meta name="description" content="The latest versions of Howard's phone apps — Plate Tracker, Plate Tracker Group, Gobble Ball, and Filmed Near Me. Open them, install them on your iPhone, or download a copy of the files.">
+  <meta name="theme-color" content="#07090f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Howard's Apps">
+  <link rel="canonical" href="https://howardcox6874.github.io/">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Howard's Apps">
+  <meta property="og:title" content="Howard's Apps">
+  <meta property="og:description" content="The latest versions of Howard's phone apps, with a way to open, install, or download each one.">
+  <meta property="og:url" content="https://howardcox6874.github.io/">
+  <meta property="og:image" content="https://howardcox6874.github.io/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Howard's Apps">
+  <meta name="twitter:description" content="The latest versions of Howard's phone apps, with a way to open, install, or download each one.">
+  <meta name="twitter:image" content="https://howardcox6874.github.io/images/og.jpg">
+  <style>
+    @font-face{font-family:Fraunces;src:url("fonts/fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;font-optical-sizing:auto}
+    @font-face{font-family:Inter;src:url("fonts/inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+    :root{
+      --bg:#07090f;
+      --card:rgba(255,255,255,.04);
+      --line:rgba(255,255,255,.1);
+      --txt:#eef1f8;
+      --mut:#9aa3b8;
+      --acc:#22d3a6;
+      --acc2:#5b9cff;
+      --gold:#ffc94a;
+      --danger:#ff6b7a;
+      --sans:Inter,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+      --display:Fraunces,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+      --pad:clamp(20px,5vw,48px);
+      --max:1120px;
+      --radius:28px;
+      --sat:env(safe-area-inset-top);
+      --sab:env(safe-area-inset-bottom);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;color-scheme:dark}
+    html,body{margin:0;background:var(--bg);color:var(--txt);max-width:100%}
+    body{
+      font-family:var(--sans);
+      font-size:16.5px;
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    body::before{
+      content:"";
+      position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background:
+        radial-gradient(900px 520px at 85% -8%,rgba(34,211,166,.14),transparent 58%),
+        radial-gradient(720px 420px at -8% 18%,rgba(255,201,74,.08),transparent 55%),
+        radial-gradient(800px 600px at 70% 110%,rgba(91,156,255,.1),transparent 55%);
+    }
+    img{max-width:100%;height:auto}
+    a{color:var(--acc)}
+    :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+    .skip{
+      position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:8px 14px;z-index:80;
+    }
+    .skip:focus{left:12px;top:12px}
+
+    /* ---- nav ---- */
+    .nav{
+      position:sticky;top:0;z-index:40;
+      display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+      padding:calc(10px + var(--sat)) var(--pad) 10px;
+      background:rgba(7,9,15,.72);
+      backdrop-filter:saturate(1.4) blur(16px);
+      -webkit-backdrop-filter:saturate(1.4) blur(16px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav .brand{
+      display:flex;align-items:center;gap:10px;
+      color:inherit;text-decoration:none;font-weight:650;letter-spacing:-.02em;flex:none;
+    }
+    .nav .brand img{width:32px;height:32px;border-radius:9px}
+    .nav .links{
+      display:flex;gap:4px;margin-left:auto;min-width:0;flex:1;justify-content:flex-end;
+      overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    }
+    @media(max-width:700px){
+      .nav{padding-left:16px;padding-right:16px}
+      .nav .links{flex:1 0 100%;justify-content:space-between;margin-left:0;padding-top:2px;gap:0}
+      .nav .links a{font-size:12.5px;padding:5px 6px}
+    }
+    .nav .links::-webkit-scrollbar{display:none}
+    .nav .links a{
+      color:var(--mut);text-decoration:none;font-size:13px;font-weight:550;
+      padding:6px 10px;border-radius:999px;white-space:nowrap;
+    }
+    .nav .links a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+
+    /* ---- hero ---- */
+    .hero{
+      max-width:var(--max);margin:0 auto;padding:clamp(36px,8vw,88px) var(--pad) 20px;
+    }
+    .kicker{
+      margin:0 0 14px;font-size:12px;font-weight:650;letter-spacing:.18em;
+      text-transform:uppercase;color:var(--acc);
+    }
+    .hero h1{
+      margin:0 0 16px;
+      font-family:var(--display);
+      font-weight:600;
+      font-size:clamp(3rem,11vw,6rem);
+      line-height:.95;
+      letter-spacing:-.03em;
+      font-optical-sizing:auto;
+    }
+    .lede{
+      margin:0;max-width:34rem;color:var(--mut);font-size:clamp(1.05rem,2.2vw,1.25rem);line-height:1.5;
+    }
+    .family{
+      display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;
+    }
+    .family a{
+      display:block;width:56px;height:56px;border-radius:16px;overflow:hidden;
+      box-shadow:0 8px 20px rgba(0,0,0,.35);
+      transition:transform .2s ease;
+    }
+    .family a:hover{transform:translateY(-3px)}
+    .family img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* ---- cards ---- */
+    main{max-width:var(--max);margin:0 auto;padding:12px var(--pad) 64px;display:grid;gap:28px}
+    .app{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:clamp(20px,3vw,32px);
+      box-shadow:0 20px 50px rgba(0,0,0,.22);
+      scroll-margin-top:96px;
+      min-width:0;
+    }
+    .app-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:8px}
+    .app-head .icon{
+      width:64px;height:64px;border-radius:16px;flex:none;
+      box-shadow:0 8px 24px rgba(0,0,0,.35);
+    }
+    .eyebrow{margin:0 0 2px;font-size:11px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+    .app h2{
+      margin:0;font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,3vw,2.15rem);
+      letter-spacing:-.03em;line-height:1.1;
+    }
+    .desc{margin:12px 0 0;color:var(--mut);max-width:42rem}
+    .feats{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+    .feats li{
+      position:relative;padding-left:22px;color:var(--txt);font-size:15.5px;
+    }
+    .feats li::before{
+      content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;
+      background:var(--acc);box-shadow:0 0 0 3px rgba(34,211,166,.15);
+    }
+
+    /* gallery */
+    .shots{
+      display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+      margin:22px 0 8px;padding:8px 0 16px;
+      max-width:100%;min-width:0;
+      -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 28px),transparent);
+      mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 28px),transparent);
+    }
+    .shots figure{
+      margin:0;flex:0 0 auto;width:min(70vw,220px);max-width:240px;
+      scroll-snap-align:start;min-width:0;
+    }
+    @media(min-width:720px){
+      .shots figure{width:200px}
+    }
+    @media(min-width:1080px){
+      .shots{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+      .shots figure{width:210px}
+    }
+    .phone{
+      display:block;width:100%;margin:0;padding:0;border:0;background:transparent;cursor:zoom-in;
+      color:inherit;text-align:left;border-radius:26px;
+    }
+    .phone-frame{
+      background:#05070c;border:2px solid rgba(255,255,255,.14);
+      border-radius:26px;padding:7px;box-shadow:0 14px 36px rgba(0,0,0,.4);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .phone:hover .phone-frame,.phone:focus-visible .phone-frame{
+      transform:translateY(-4px);
+      box-shadow:0 18px 44px rgba(0,0,0,.5);
+    }
+    .phone img,.phone picture, .phone source{display:block}
+    .phone img{
+      width:100%;max-width:100%;height:auto;border-radius:19px;background:#0b1020;
+    }
+    .phone, .phone-frame{width:100%;max-width:100%;min-width:0}
+    .cap{display:block;margin-top:8px;font-size:12px;color:var(--mut);text-align:center;line-height:1.35}
+
+    /* actions */
+    .actions{
+      display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px 24px;margin-top:18px;
+      min-width:0;max-width:100%;
+    }
+    .btns{display:flex;flex-wrap:wrap;gap:10px;flex:1}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      appearance:none;border:0;cursor:pointer;text-decoration:none;
+      font:inherit;font-size:15px;font-weight:650;
+      padding:12px 18px;border-radius:999px;line-height:1;
+    }
+    .btn.pri{
+      color:#06241c;background:linear-gradient(90deg,#5b9cff,#22d3a6);
+      box-shadow:0 8px 24px rgba(34,211,166,.22);
+    }
+    .btn.pri:hover{filter:brightness(1.06)}
+    .btn.ghost{
+      color:var(--txt);background:transparent;border:1px solid var(--line);
+    }
+    .btn.ghost:hover,.btn.ghost[aria-expanded="true"]{border-color:rgba(34,211,166,.55);background:rgba(34,211,166,.08)}
+    .btn.link{
+      color:var(--mut);background:transparent;padding-inline:12px;
+    }
+    .btn.link:hover{color:var(--txt)}
+    .qr{
+      display:none;flex-direction:column;align-items:center;gap:6px;flex:none;
+    }
+    @media(min-width:720px){.qr{display:flex}}
+    .qr img,.qr object, .qr svg{width:96px;height:96px;border-radius:12px;background:#fff;padding:6px}
+    .qr span{font-size:11px;color:var(--mut);letter-spacing:.02em}
+
+    .howto{
+      display:none;width:100%;margin:0;
+      background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:18px;
+      padding:14px 18px 16px;
+    }
+    .howto.on{display:block}
+    .howto ol{margin:0;padding-left:1.2em}
+    .howto li{margin:.35em 0;color:var(--txt)}
+    .howto .hint{margin:.7em 0 0;color:var(--mut);font-size:14px}
+
+    footer{
+      max-width:var(--max);margin:0 auto;padding:8px var(--pad) calc(48px + var(--sab));
+      color:var(--mut);font-size:14px;
+    }
+    footer p{margin:0 0 8px;max-width:40rem}
+
+    /* lightbox */
+    .lb{
+      position:fixed;inset:0;z-index:100;display:none;
+      background:rgba(0,0,0,.82);padding:max(16px,var(--sat)) 16px max(16px,var(--sab));
+      align-items:center;justify-content:center;
+    }
+    .lb.on{display:flex}
+    .lb img{
+      max-width:min(92vw,420px);max-height:calc(100dvh - 80px);
+      width:auto;height:auto;border-radius:24px;
+      box-shadow:0 20px 60px rgba(0,0,0,.6);
+    }
+    .lb .x,.lb .navbtn{
+      position:absolute;appearance:none;border:0;background:rgba(255,255,255,.1);
+      color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:22px;
+    }
+    .lb .x{top:max(12px,var(--sat));right:12px}
+    .lb .prev{left:8px;top:50%}
+    .lb .next{right:8px;top:50%}
+    .lb .lbcap{
+      position:absolute;left:0;right:0;bottom:max(12px,var(--sab));
+      text-align:center;color:#d5d9e6;font-size:13px;
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .phone-frame,.family a{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#apps">Skip to apps</a>
+  <nav class="nav" aria-label="Apps">
+    <a class="brand" href="#">
+      <img src="apple-touch-icon.png" width="32" height="32" alt="">
+      Howard's Apps
+    </a>
+    <div class="links">
+      <a href="#plate-tracker">Plate Tracker</a>
+      <a href="#plate-tracker-group">Group</a>
+      <a href="#gobble-ball">Gobble Ball</a>
+      <a href="#filmed-near-me">Filmed Near Me</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <p class="kicker">A home for four phone apps</p>
+    <h1>Howard's Apps</h1>
+    <p class="lede">The latest versions of every app, in one place. Open one in Safari, add it to your iPhone’s Home Screen, or download a copy of the files.</p>
+    <div class="family" aria-hidden="true">
+      <a href="#plate-tracker"><img src="images/icons/plate-tracker.png" alt=""></a>
+      <a href="#plate-tracker-group"><img src="images/icons/plate-tracker-group.png" alt=""></a>
+      <a href="#gobble-ball"><img src="images/icons/gobble-ball.png" alt=""></a>
+      <a href="#filmed-near-me"><img src="images/icons/filmed-near-me.png" alt=""></a>
+    </div>
+  </header>
+
+  <main id="apps">
+
+    <!-- ========== Plate Tracker ========== -->
+    <article class="app" id="plate-tracker">
+      <div class="app-head">
+        <img class="icon" src="images/icons/plate-tracker.png" width="64" height="64" alt="">
+        <div>
+          <p class="eyebrow">Road trip</p>
+          <h2>Plate Tracker</h2>
+        </div>
+      </div>
+      <p class="desc">Track the U.S. license plates you spot on the road. Tap a state on the map when you find its plate, and your phone keeps a dated log of every sighting.</p>
+      <ul class="feats">
+        <li>Tap a state on the map to log it — all 50 states, plus D.C.</li>
+        <li>A running count and progress ring toward 50 states</li>
+        <li>A Sightings list with the date and time of each find</li>
+        <li>Saved on your phone, with a confirm step before you uncheck a state or reset the log</li>
+      </ul>
+      <div class="shots" role="region" aria-label="Plate Tracker screenshots">
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/plate-tracker-1.webp" data-fallback="images/shots/plate-tracker-1.jpg" data-cap="The map with 24 states already found">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/plate-tracker-1.webp"><img src="images/shots/plate-tracker-1.jpg" width="369" height="800" alt="Plate Tracker map with 24 states found, and a Sightings list underneath"></picture></span>
+            <span class="cap">Map and sightings</span>
+          </button>
+        </figure>
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/plate-tracker-2.webp" data-fallback="images/shots/plate-tracker-2.jpg" data-cap="The Sightings list, dated and newest first">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/plate-tracker-2.webp"><img src="images/shots/plate-tracker-2.jpg" width="369" height="800" alt="Plate Tracker Sightings list showing dated finds such as Washington, California, and Texas"></picture></span>
+            <span class="cap">Sightings log</span>
+          </button>
+        </figure>
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/plate-tracker-3.webp" data-fallback="images/shots/plate-tracker-3.jpg" data-cap="Confirm before unchecking a state">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/plate-tracker-3.webp"><img src="images/shots/plate-tracker-3.jpg" width="369" height="800" alt="A confirm dialog asking if you would like to uncheck Texas"></picture></span>
+            <span class="cap">Confirm before removing</span>
+          </button>
+        </figure>
+      </div>
+      <div class="actions">
+        <div class="btns">
+          <a class="btn pri" href="https://howardcox6874.github.io/plate-tracker/" target="_blank" rel="noopener">Open app</a>
+          <button class="btn ghost" type="button" data-install aria-expanded="false">Install on iPhone</button>
+          <a class="btn link" href="https://github.com/howardcox6874/plate-tracker/archive/refs/heads/main.zip">Download files</a>
+        </div>
+        <div class="qr">
+          <img src="images/qr/plate-tracker.svg" width="96" height="96" alt="QR code that opens Plate Tracker">
+          <span>Scan to open</span>
+        </div>
+        <div class="howto" hidden>
+          <ol>
+            <li>Open the app in Safari.</li>
+            <li>Tap the Share button (the square with an arrow).</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            <li>Tap <strong>Add</strong>.</li>
+          </ol>
+          <p class="hint">These are web apps, so “download” means adding the page to your Home Screen. Use Download files if you want a copy of the source.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== Group ========== -->
+    <article class="app" id="plate-tracker-group">
+      <div class="app-head">
+        <img class="icon" src="images/icons/plate-tracker-group.png" width="64" height="64" alt="">
+        <div>
+          <p class="eyebrow">Group edition</p>
+          <h2>Plate Tracker Group</h2>
+        </div>
+      </div>
+      <p class="desc">Start a group, invite friends and family, and race to spot all 50 state plates. Everyone tracks their own finds, and a leaderboard shows who’s ahead.</p>
+      <ul class="feats">
+        <li>Create a group or join with an invite link, then share it by email or the iOS share sheet</li>
+        <li>A live leaderboard of how many states each person has found</li>
+        <li>A “Show state names” switch, with the small Northeast states labeled off to the side</li>
+        <li>A “Capital?” quiz on each state you’ve found — the real capital plus three other cities from that state, in a new order every time</li>
+        <li>A happy chime and confetti when you’re right, and a sad wah-wah when you’re not</li>
+      </ul>
+      <div class="shots" role="region" aria-label="Plate Tracker Group screenshots">
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/group-1.webp" data-fallback="images/shots/group-1.jpg" data-cap="Create a group and enter your name">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/group-1.webp"><img src="images/shots/group-1.jpg" width="369" height="800" alt="Create-group screen with fields for a group name and your name"></picture></span>
+            <span class="cap">Start a group</span>
+          </button>
+        </figure>
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/group-2.webp" data-fallback="images/shots/group-2.jpg" data-cap="Map with state names on, plus the leaderboard">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/group-2.webp"><img src="images/shots/group-2.jpg" width="369" height="800" alt="Group map with Show state names turned on, Northeast labels off to the side, and a four-person leaderboard"></picture></span>
+            <span class="cap">Names, map, and leaderboard</span>
+          </button>
+        </figure>
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/group-3.webp" data-fallback="images/shots/group-3.jpg" data-cap="A four-choice capital quiz">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/group-3.webp"><img src="images/shots/group-3.jpg" width="369" height="800" alt="Quiz asking What is the capital of Colorado, with four city choices"></picture></span>
+            <span class="cap">Capital quiz</span>
+          </button>
+        </figure>
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/group-4.webp" data-fallback="images/shots/group-4.jpg" data-cap="Confetti after a correct answer">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/group-4.webp"><img src="images/shots/group-4.jpg" width="369" height="800" alt="Confetti falling after a correct answer that Denver is the capital of Colorado"></picture></span>
+            <span class="cap">A right answer</span>
+          </button>
+        </figure>
+      </div>
+      <div class="actions">
+        <div class="btns">
+          <a class="btn pri" href="https://howardcox6874.github.io/plate-tracker-group/" target="_blank" rel="noopener">Open app</a>
+          <button class="btn ghost" type="button" data-install aria-expanded="false">Install on iPhone</button>
+          <a class="btn link" href="https://github.com/howardcox6874/plate-tracker-group/archive/refs/heads/main.zip">Download files</a>
+        </div>
+        <div class="qr">
+          <img src="images/qr/plate-tracker-group.svg" width="96" height="96" alt="QR code that opens Plate Tracker Group">
+          <span>Scan to open</span>
+        </div>
+        <div class="howto" hidden>
+          <ol>
+            <li>Open the app in Safari.</li>
+            <li>Tap the Share button (the square with an arrow).</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            <li>Tap <strong>Add</strong>.</li>
+          </ol>
+          <p class="hint">These are web apps, so “download” means adding the page to your Home Screen. Use Download files if you want a copy of the source.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== Gobble Ball ========== -->
+    <article class="app" id="gobble-ball">
+      <div class="app-head">
+        <img class="icon" src="images/icons/gobble-ball.png" width="64" height="64" alt="">
+        <div>
+          <p class="eyebrow">Thanksgiving pinball</p>
+          <h2>Gobble Ball</h2>
+        </div>
+      </div>
+      <p class="desc">A Thanksgiving pinball game for your phone. Flip, launch, and chase a high score — with turkey gobbles when you rack up points.</p>
+      <ul class="feats">
+        <li>Tap or hold the left and right sides of the screen to flip; hold the right side to pull the plunger</li>
+        <li>Pie bumpers, a Drumstick Ramp, slingshots, and flashing lights</li>
+        <li>Shoot the Drumstick Ramp for 5,000 points, then 2,500 more each time, up to 25,000</li>
+        <li>Light the three pumpkins and sink the gravy boat to start Feast Mode multiball</li>
+        <li>Every 25 pie hits starts a Gobble Frenzy, with pies scoring 5× for 15 seconds</li>
+      </ul>
+      <div class="shots" role="region" aria-label="Gobble Ball screenshots">
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/gobble-1.webp" data-fallback="images/shots/gobble-1.jpg" data-cap="The title screen and how to play">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/gobble-1.webp"><img src="images/shots/gobble-1.jpg" width="369" height="800" alt="Gobble Ball title screen with Tap to Play and short how-to instructions"></picture></span>
+            <span class="cap">Title screen</span>
+          </button>
+        </figure>
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/gobble-2.webp" data-fallback="images/shots/gobble-2.jpg" data-cap="Shooting the Drumstick Ramp">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/gobble-2.webp"><img src="images/shots/gobble-2.jpg" width="369" height="800" alt="Gameplay as the Drumstick Ramp scores 5,000 points"></picture></span>
+            <span class="cap">Drumstick Ramp</span>
+          </button>
+        </figure>
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/gobble-3.webp" data-fallback="images/shots/gobble-3.jpg" data-cap="Feast Mode is lit — sink the gravy boat">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/gobble-3.webp"><img src="images/shots/gobble-3.jpg" width="369" height="800" alt="Gameplay with a Feast is Lit banner, telling you to sink the gravy boat"></picture></span>
+            <span class="cap">Feast is lit</span>
+          </button>
+        </figure>
+      </div>
+      <div class="actions">
+        <div class="btns">
+          <a class="btn pri" href="https://howardcox6874.github.io/thanksgiving-pinball/" target="_blank" rel="noopener">Open app</a>
+          <button class="btn ghost" type="button" data-install aria-expanded="false">Install on iPhone</button>
+          <a class="btn link" href="https://github.com/howardcox6874/thanksgiving-pinball/archive/refs/heads/main.zip">Download files</a>
+        </div>
+        <div class="qr">
+          <img src="images/qr/gobble-ball.svg" width="96" height="96" alt="QR code that opens Gobble Ball">
+          <span>Scan to open</span>
+        </div>
+        <div class="howto" hidden>
+          <ol>
+            <li>Open the app in Safari.</li>
+            <li>Tap the Share button (the square with an arrow).</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            <li>Tap <strong>Add</strong>.</li>
+          </ol>
+          <p class="hint">These are web apps, so “download” means adding the page to your Home Screen. Use Download files if you want a copy of the source. On an older iPhone, turn off the silent switch if the gobbles are quiet.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== Filmed Near Me ========== -->
+    <article class="app" id="filmed-near-me">
+      <div class="app-head">
+        <img class="icon" src="images/icons/filmed-near-me.png" width="64" height="64" alt="">
+        <div>
+          <p class="eyebrow">Around you</p>
+          <h2>Filmed Near Me</h2>
+        </div>
+      </div>
+      <p class="desc">See where movies and TV shows were filmed around you, using public data from Wikidata. Tap a pin for details, then get directions in Google Maps.</p>
+      <ul class="feats">
+        <li>Uses your iPhone’s location, or you can search a place — location stays on your device</li>
+        <li>Switch between TV, movies, or both, and slide a year range</li>
+        <li>Set the search radius to 10, 25, 50, or 100 miles</li>
+        <li>A details card with a poster, cast, and links to IMDb, Wikipedia, and Wikidata</li>
+        <li>A “Directions in Google Maps” button that opens the Maps app for navigation</li>
+      </ul>
+      <div class="shots" role="region" aria-label="Filmed Near Me screenshots">
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/filmed-1.webp" data-fallback="images/shots/filmed-1.jpg" data-cap="Choose your location to get started">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/filmed-1.webp"><img src="images/shots/filmed-1.jpg" width="369" height="800" alt="Welcome screen with Use my location, Search for a place, and Use New Paltz, NY"></picture></span>
+            <span class="cap">Get started</span>
+          </button>
+        </figure>
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/filmed-2.webp" data-fallback="images/shots/filmed-2.jpg" data-cap="Filming spots around New Paltz, N.Y.">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/filmed-2.webp"><img src="images/shots/filmed-2.jpg" width="369" height="800" alt="Map of 30 titles at 27 spots within 50 miles of New Paltz, with TV, Movies, and year filters"></picture></span>
+            <span class="cap">Map and filters</span>
+          </button>
+        </figure>
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/filmed-3.webp" data-fallback="images/shots/filmed-3.jpg" data-cap="Details for Tootsie, filmed in Hurley, with directions">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/filmed-3.webp"><img src="images/shots/filmed-3.jpg" width="369" height="800" alt="Details card for Tootsie in Hurley, with poster, cast, and a Directions in Google Maps button"></picture></span>
+            <span class="cap">Details and directions</span>
+          </button>
+        </figure>
+        <figure>
+          <button class="phone" type="button" data-full="images/shots/filmed-4.webp" data-fallback="images/shots/filmed-4.jpg" data-cap="A list of nearby titles, nearest first">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/filmed-4.webp"><img src="images/shots/filmed-4.jpg" width="369" height="800" alt="List of nearby titles including Woe's Hollow, Tootsie, Sing Sing, and The Whale"></picture></span>
+            <span class="cap">Nearest first</span>
+          </button>
+        </figure>
+      </div>
+      <div class="actions">
+        <div class="btns">
+          <a class="btn pri" href="https://howardcox6874.github.io/filmed-near-me/" target="_blank" rel="noopener">Open app</a>
+          <button class="btn ghost" type="button" data-install aria-expanded="false">Install on iPhone</button>
+          <a class="btn link" href="https://github.com/howardcox6874/filmed-near-me/archive/refs/heads/main.zip">Download files</a>
+        </div>
+        <div class="qr">
+          <img src="images/qr/filmed-near-me.svg" width="96" height="96" alt="QR code that opens Filmed Near Me">
+          <span>Scan to open</span>
+        </div>
+        <div class="howto" hidden>
+          <ol>
+            <li>Open the app in Safari.</li>
+            <li>Tap the Share button (the square with an arrow).</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            <li>Tap <strong>Add</strong>.</li>
+          </ol>
+          <p class="hint">These are web apps, so “download” means adding the page to your Home Screen. Allow location when your iPhone asks, so it can find places near you. Film data comes from Wikidata, so it won’t have every filming spot.</p>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>These are web apps hosted on GitHub Pages. Open one in Safari, then use Share → Add to Home Screen to keep it on your iPhone. The Download files button saves a zip of that app’s source from GitHub.</p>
+    <p>The in-app map in Filmed Near Me is from Esri and OpenStreetMap; directions open in Google Maps.</p>
+  </footer>
+
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot">
+    <button class="x" type="button" aria-label="Close">×</button>
+    <button class="navbtn prev" type="button" aria-label="Previous">‹</button>
+    <img alt="">
+    <button class="navbtn next" type="button" aria-label="Next">›</button>
+    <div class="lbcap"></div>
+  </div>
+
+  <script>
+  (function(){
+    // Install how-to toggles
+    document.querySelectorAll('[data-install]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const box = btn.closest('.actions').querySelector('.howto');
+        const open = !box.classList.contains('on');
+        document.querySelectorAll('.howto').forEach(h => { h.classList.remove('on'); h.hidden = true; });
+        document.querySelectorAll('[data-install]').forEach(b => b.setAttribute('aria-expanded','false'));
+        if(open){ box.classList.add('on'); box.hidden = false; btn.setAttribute('aria-expanded','true'); }
+      });
+    });
+
+    // Lightbox
+    const lb = document.getElementById('lb');
+    const lbImg = lb.querySelector('img');
+    const lbCap = lb.querySelector('.lbcap');
+    const shots = [...document.querySelectorAll('.phone')];
+    let idx = 0, startX = 0;
+
+    function srcOf(btn){
+      return btn.getAttribute('data-full');
+    }
+    function open(i){
+      idx = (i + shots.length) % shots.length;
+      const b = shots[idx];
+      lbImg.src = srcOf(b);
+      lbImg.alt = b.querySelector('img').alt || '';
+      lbCap.textContent = b.getAttribute('data-cap') || '';
+      lb.classList.add('on');
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      lb.querySelector('.x').focus();
+    }
+    function close(){
+      lb.classList.remove('on');
+      lb.hidden = true;
+      document.body.style.overflow = '';
+      lbImg.removeAttribute('src');
+    }
+    shots.forEach((b,i) => b.addEventListener('click', () => open(i)));
+    lb.querySelector('.x').addEventListener('click', close);
+    lb.querySelector('.prev').addEventListener('click', e => { e.stopPropagation(); open(idx-1); });
+    lb.querySelector('.next').addEventListener('click', e => { e.stopPropagation(); open(idx+1); });
+    lb.addEventListener('click', e => { if(e.target === lb) close(); });
+    addEventListener('keydown', e => {
+      if(!lb.classList.contains('on')) return;
+      if(e.key === 'Escape') close();
+      if(e.key === 'ArrowLeft') open(idx-1);
+      if(e.key === 'ArrowRight') open(idx+1);
+    });
+    lb.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, {passive:true});
+    lb.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if(Math.abs(dx) > 40) open(dx > 0 ? idx-1 : idx+1);
+    }, {passive:true});
+  })();
+  </script>
+</body>
+</html>
