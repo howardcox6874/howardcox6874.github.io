@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Howard's Apps</title>
-  <meta name="description" content="The latest versions of Howard's phone apps — Plate Tracker, Plate Tracker Group, Gobble Ball, and Filmed Near Me. Open them, install them on your iPhone, or download a copy of the files.">
+  <meta name="description" content="The latest versions of Howard's phone apps — Plate Tracker, Plate Tracker Group, Gobble Ball, Filmed Near Me, and Inferno Outpost. Open them, install them on your iPhone, or download a copy of the files.">
   <meta name="theme-color" content="#07090f">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -99,6 +99,10 @@
       .nav .links{flex:1 0 100%;justify-content:space-between;margin-left:0;padding-top:2px;gap:0}
       .nav .links a{font-size:12.5px;padding:5px 6px}
     }
+    /* five apps: let the nav links wrap onto a second line on narrow phones */
+    @media(max-width:520px){
+      .nav .links{flex-wrap:wrap;overflow-x:visible;justify-content:flex-start;column-gap:8px;row-gap:0}
+    }
     .nav .links::-webkit-scrollbar{display:none}
     .nav .links a{
       color:var(--mut);text-decoration:none;font-size:13px;font-weight:550;
@@ -147,6 +151,9 @@
       box-shadow:0 20px 50px rgba(0,0,0,.22);
       scroll-margin-top:96px;
       min-width:0;
+    }
+    @media(max-width:520px){
+      .app{scroll-margin-top:128px}
     }
     .app-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:8px}
     .app-head .icon{
@@ -206,6 +213,19 @@
       width:100%;max-width:100%;height:auto;border-radius:19px;background:#0b1020;
     }
     .phone, .phone-frame{width:100%;max-width:100%;min-width:0}
+    /* landscape screenshots (Inferno Outpost plays sideways) */
+    .shots figure.land{width:min(86vw,440px);max-width:460px}
+    @media(min-width:720px){
+      .shots figure.land{width:420px;max-width:460px}
+    }
+    @media(min-width:1080px){
+      .shots figure.land{width:440px;max-width:460px}
+    }
+    .shots figure.land .phone-frame,
+    .shots figure.land .phone{border-radius:20px}
+    .shots figure.land .phone img{border-radius:13px}
+    .lb img.wide{max-width:min(96vw,1100px);border-radius:14px}
+
     .cap{display:block;margin-top:8px;font-size:12px;color:var(--mut);text-align:center;line-height:1.35}
 
     /* actions */
@@ -298,11 +318,12 @@
       <a href="#plate-tracker-group">Group</a>
       <a href="#gobble-ball">Gobble Ball</a>
       <a href="#filmed-near-me">Filmed Near Me</a>
+      <a href="#inferno-outpost">Inferno Outpost</a>
     </div>
   </nav>
 
   <header class="hero">
-    <p class="kicker">A home for four phone apps</p>
+    <p class="kicker">A home for five phone apps</p>
     <h1>Howard's Apps</h1>
     <p class="lede">The latest versions of every app, in one place. Open one in Safari, add it to your iPhone’s Home Screen, or download a copy of the files.</p>
     <div class="family" aria-hidden="true">
@@ -310,6 +331,7 @@
       <a href="#plate-tracker-group"><img src="images/icons/plate-tracker-group.png" alt=""></a>
       <a href="#gobble-ball"><img src="images/icons/gobble-ball.png" alt=""></a>
       <a href="#filmed-near-me"><img src="images/icons/filmed-near-me.png" alt=""></a>
+      <a href="#inferno-outpost"><img src="images/icons/inferno-outpost.png" alt=""></a>
     </div>
   </header>
 
@@ -562,6 +584,66 @@
       </div>
     </article>
 
+    <!-- ========== Inferno Outpost ========== -->
+    <article class="app" id="inferno-outpost">
+      <div class="app-head">
+        <img class="icon" src="images/icons/inferno-outpost.png" width="64" height="64" alt="">
+        <div>
+          <p class="eyebrow">Retro shooter</p>
+          <h2>Inferno Outpost</h2>
+        </div>
+      </div>
+      <p class="desc">An original retro first-person shooter for your phone, inspired by classic 90s shooters. Fight your way through three demon-filled levels, find the keycards, and reach the exit. Best played sideways.</p>
+      <ul class="feats">
+        <li>Three levels, with Rookie, Soldier, and Veteran difficulty settings</li>
+        <li>Three weapons: a pistol, a shotgun, and a chaingun — tap GUN to swap</li>
+        <li>Find keycards to open locked doors, then flip the EXIT switch to finish each level</li>
+        <li>Three kinds of demons to blast</li>
+        <li>A classic status bar with ammo, health, armor, and a face that reacts when you take damage</li>
+        <li>Touch controls: left thumb moves and strafes, right thumb drags to turn, plus FIRE, USE, and GUN buttons</li>
+      </ul>
+      <div class="shots" role="region" aria-label="Inferno Outpost screenshots">
+        <figure class="land">
+          <button class="phone" type="button" data-full="images/shots/inferno-1.webp" data-fallback="images/shots/inferno-1.jpg" data-cap="Landscape gameplay: blasting a demon in the outpost corridors">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/inferno-1.webp"><img src="images/shots/inferno-1.jpg" width="1000" height="462" alt="Inferno Outpost gameplay in landscape: a pistol aimed at a demon down a metal corridor, with the touch controls and the status bar showing ammo, health, arms, and armor"></picture></span>
+            <span class="cap">Gameplay, sideways</span>
+          </button>
+        </figure>
+        <figure class="land">
+          <button class="phone" type="button" data-full="images/shots/inferno-2.webp" data-fallback="images/shots/inferno-2.jpg" data-cap="The title screen, with New Game and three difficulty settings">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/inferno-2.webp"><img src="images/shots/inferno-2.jpg" width="1000" height="462" alt="Inferno Outpost title screen with a New Game button and Rookie, Soldier, and Veteran difficulty choices"></picture></span>
+            <span class="cap">Title screen</span>
+          </button>
+        </figure>
+        <figure class="land">
+          <button class="phone" type="button" data-full="images/shots/inferno-3.webp" data-fallback="images/shots/inferno-3.jpg" data-cap="Level Complete, with kills, items, time, and par">
+            <span class="phone-frame"><picture><source type="image/webp" srcset="images/shots/inferno-3.webp"><img src="images/shots/inferno-3.jpg" width="1000" height="462" alt="Level Complete screen for 1. Outpost Gate, showing kills 17%, items 100%, time 0:14, and par 2:00"></picture></span>
+            <span class="cap">Level complete</span>
+          </button>
+        </figure>
+      </div>
+      <div class="actions">
+        <div class="btns">
+          <a class="btn pri" href="https://howardcox6874.github.io/inferno-outpost/" target="_blank" rel="noopener">Open app</a>
+          <button class="btn ghost" type="button" data-install aria-expanded="false">Install on iPhone</button>
+          <a class="btn link" href="https://github.com/howardcox6874/inferno-outpost/archive/refs/heads/main.zip">Download files</a>
+        </div>
+        <div class="qr">
+          <img src="images/qr/inferno-outpost.svg" width="96" height="96" alt="QR code that opens Inferno Outpost">
+          <span>Scan to open</span>
+        </div>
+        <div class="howto" hidden>
+          <ol>
+            <li>Open the app in Safari.</li>
+            <li>Tap the Share button (the square with an arrow).</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            <li>Tap <strong>Add</strong>.</li>
+          </ol>
+          <p class="hint">These are web apps, so “download” means adding the page to your Home Screen. Use Download files if you want a copy of the source. Turn your phone sideways to play — Inferno Outpost plays best in landscape.</p>
+        </div>
+      </div>
+    </article>
+
   </main>
 
   <footer>
@@ -605,6 +687,7 @@
       const b = shots[idx];
       lbImg.src = srcOf(b);
       lbImg.alt = b.querySelector('img').alt || '';
+      lbImg.classList.toggle('wide', !!b.closest('figure.land'));
       lbCap.textContent = b.getAttribute('data-cap') || '';
       lb.classList.add('on');
       lb.hidden = false;
